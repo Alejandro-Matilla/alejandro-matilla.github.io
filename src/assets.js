@@ -1,4 +1,7 @@
-// Exported offline previews supply Blob URLs; the hosted site uses public paths.
+// Exported offline previews supply Blob URLs.
 export function publicAsset(path) {
-  return globalThis.__PORTFOLIO_ASSETS__?.[path] ?? path;
+  return (
+    globalThis.__PORTFOLIO_ASSETS__?.[path] ??
+    `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`
+  );
 }
