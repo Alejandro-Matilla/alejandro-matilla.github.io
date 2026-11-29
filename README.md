@@ -17,12 +17,12 @@ The featured carousel slides horizontally every three seconds, with a seamless l
 
 ## Develop
 
-Use the existing checkout at `/workspace/Portfolio-Website`; cloud tasks already have isolated environments, so no extra Git worktree is needed.
+Use the existing checkout at `/workspace/alejandro-matilla.github.io`; cloud tasks already have isolated environments, so no extra Git worktree is needed.
 
 Node 24 is installed in this environment. Vite 7 requires Node 20.19+ or 22.12+.
 
 ```bash
-cd /workspace/Portfolio-Website
+cd /workspace/alejandro-matilla.github.io
 npm ci --cache /workspace/.cache/npm --no-fund --no-audit
 npm run dev -- --port 5173 --strictPort
 ```
@@ -88,3 +88,29 @@ Project pages use photographs, CAD views, analyses, and sketches where available
 ## Publish
 
 `npm run build` generates `dist/`, suitable for static hosting. Hash navigation works without custom server rewrite rules. Review and save the cloud setup draft in environment settings, then publish the environment snapshot when ready. Publishing the environment is separate from publicly hosting the website. Running servers must restart in later tasks.
+
+## Search visibility
+
+The public homepage is https://alejandro-matilla.github.io/. Use that address without `#/` for Google Search Console, canonical links, and the sitemap.
+
+`npm run build` first builds the browser app, then renders the actual homepage into `dist/index.html`. The name, education, selected projects, resume link, and contact links are therefore available before JavaScript loads. React takes over the existing hash navigation in the browser. Temporary server files are removed and are never uploaded to Pages.
+
+The static head and runtime homepage title use the full name first. The canonical URL, social previews, and factual Person/WebSite structured data describe the same public site and link the LinkedIn profile. `public/robots.txt` allows crawling and advertises `public/sitemap.xml`. The sitemap lists the homepage; fragment-based project views are not separate sitemap URLs.
+
+After GitHub Pages deploys:
+
+1. Open https://search.google.com/search-console/ and add a **URL-prefix** property for `https://alejandro-matilla.github.io/`.
+2. Complete Google's ownership verification. For HTML-file verification, put the exact file Google supplies in `public/` and deploy it. For HTML-tag verification, put the exact supplied meta tag in the static `index.html` head and deploy it. No verification token is included until Google supplies one for the owner.
+3. Submit `sitemap.xml` under Sitemaps.
+4. Use URL Inspection on the clean homepage URL, test the live page, and request indexing.
+5. Add the same portfolio URL to the LinkedIn website field and GitHub profile. Relevant university or lab profiles can also link it when appropriate.
+
+Google controls indexing and ranking. These changes improve crawlability and make the person's identity consistent; they do not guarantee a particular search position.
+
+To verify the published build locally, run the preview server and:
+
+```bash
+python3 scripts/check-seo.py --url http://127.0.0.1:4173
+```
+
+This checks the delivered HTML, structured identity, canonical URL, sitemap, JavaScript-disabled homepage, and browser navigation. The existing smoke suite continues to cover the complete portfolio and carousel.

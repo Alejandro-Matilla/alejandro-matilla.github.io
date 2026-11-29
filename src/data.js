@@ -8,6 +8,7 @@ export const profile = {
     "I study robotics and mechanical engineering at Worcester Polytechnic Institute. My work brings together mechanical design, embedded systems, and robot control—from adaptable robots to smart pneumatic actuators.",
   location: "Greater Boston, Massachusetts",
   email: "alejandromatillacalvo@gmail.com",
+  linkedin: "https://www.linkedin.com/in/alejandro-matilla-calvo-0438b7351/",
   graduation: "May 2028",
   publicationStatus:
     "My research is ongoing, and our team is working toward our first publication.",

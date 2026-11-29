@@ -11,6 +11,7 @@ const resumeUrl = publicAsset("/documents/Alejandro-Matilla-Resume.pdf");
 const projectHref = (project) => `#/projects/${project.id}`;
 
 function readRoute() {
+  if (typeof window === "undefined") return { page: "home" };
   const hash = window.location.hash.slice(1);
   if (!hash || hash === "/") return { page: "home" };
   if (hash === "/projects") return { page: "projects" };
@@ -163,10 +164,14 @@ function FeaturedCarousel() {
   const suppressClickRef = useRef(false);
   const [isMoving, setIsMoving] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [isPlaying, setIsPlaying] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () =>
+      typeof window === "undefined" ||
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [isHovered, setIsHovered] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
@@ -462,10 +467,13 @@ function NavigationMenu({ route, onClose, triggerRef }) {
         </nav>
         <div className="menu-bottom">
           <p className="eyebrow">LET’S CONNECT</p>
-          <a href={`mailto:${profile.email}`}>
-            {profile.email}
-            <Icon size={16} />
-          </a>
+          <div className="menu-contact-links">
+            <a href={`mailto:${profile.email}`}>
+              {profile.email}
+              <Icon size={16} />
+            </a>
+            <LinkedInLink />
+          </div>
           <p>
             {profile.role}
             <br />
@@ -474,6 +482,19 @@ function NavigationMenu({ route, onClose, triggerRef }) {
         </div>
       </div>
     </dialog>
+  );
+}
+
+function LinkedInLink({ className = "" }) {
+  return (
+    <a
+      className={`linkedin-link ${className}`}
+      href={profile.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      LinkedIn <Icon size={16} />
+    </a>
   );
 }
 
@@ -1026,9 +1047,12 @@ function ProjectPage({ project }) {
               <dd>{project.status}</dd>
             </div>
           </dl>
-          <a className="home-featured-link" href={`mailto:${profile.email}`}>
-            Talk about this project <Icon size={16} />
-          </a>
+          <div className="project-contact-links">
+            <a className="home-featured-link" href={`mailto:${profile.email}`}>
+              Talk about this project <Icon size={16} />
+            </a>
+            <LinkedInLink className="home-featured-link" />
+          </div>
         </aside>
       </div>
       <ProjectGallery project={project} />
@@ -1102,7 +1126,10 @@ export default function App() {
             : route.page === "not-found"
               ? "Page not found"
               : "Robotics & Mechanical Engineering";
-    document.title = `${label} — ${profile.fullName}`;
+    document.title =
+      route.page === "home"
+        ? `${profile.fullName} | Robotics & Mechanical Engineering`
+        : `${label} — ${profile.fullName}`;
     const frame = requestAnimationFrame(() => {
       if (route.anchor)
         document
@@ -1188,9 +1215,12 @@ export default function App() {
             © {new Date().getFullYear()} {profile.fullName}
           </p>
           <span>DESIGNED WITH CURIOSITY. BUILT WITH PURPOSE.</span>
-          <a href={`mailto:${profile.email}`}>
-            Get in touch <Icon size={14} />
-          </a>
+          <div className="footer-contact-links">
+            <a href={`mailto:${profile.email}`}>
+              Get in touch <Icon size={14} />
+            </a>
+            <LinkedInLink />
+          </div>
         </div>
       </footer>
       {menuOpen && (

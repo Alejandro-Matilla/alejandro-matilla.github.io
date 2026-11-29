@@ -957,3 +957,35 @@
     gap: 8px;
   }
 }
+
+/* Public identity links alongside each email contact. */
+.linkedin-link,
+.footer-contact-links > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.menu-contact-links,
+.project-contact-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.menu-contact-links > a,
+.project-contact-links > a {
+  min-height: 36px;
+}
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.footer-contact-links > a {
+  min-height: 44px;
+  font-size: 10px;
+  color: #c7d1bd;
+}
+.footer-contact-links > a:hover {
+  color: var(--orange);
+}
