@@ -46,13 +46,13 @@ def expect_featured(page, title=None):
     carousel = page.get_by_role('region', name='Featured projects', exact=True)
     expect(carousel).to_be_visible()
     expect(carousel).to_have_attribute('aria-roledescription', 'carousel')
-    expect(carousel.locator('.carousel-slide')).to_have_count(4)
+    expect(carousel.locator('.carousel-slide')).to_have_count(5)
     active_slide = carousel.locator('.carousel-slide[data-active="true"]')
     expect(active_slide).to_have_count(1)
     expect(active_slide).not_to_have_attribute('aria-hidden', 'true')
     assert active_slide.evaluate('element => !element.inert')
     inactive = carousel.locator('.carousel-slide:not([data-active="true"])')
-    expect(inactive).to_have_count(3)
+    expect(inactive).to_have_count(4)
     assert inactive.evaluate_all('slides => slides.every(slide => slide.inert && slide.getAttribute("aria-hidden") === "true")')
     # Inactive originals and wraparound clones cannot be reached with assistive technology.
     expect(carousel.get_by_role('link', name=re.compile(r'^Explore '))).to_have_count(1)
@@ -305,7 +305,7 @@ with sync_playwright() as playwright:
     carousel = expect_featured(page)
     expect(carousel.get_by_role('button', name='Play slideshow', exact=True)).to_be_visible()
     carousel.get_by_role('button', name='Previous featured project', exact=True).click()
-    expect_featured(page, 'Smart Pneumatic Valve')
+    expect_featured(page, 'Nan-011')
     carousel.get_by_role('button', name='Next featured project', exact=True).click()
     expect_featured(page, 'Task-Adaptive Humanoid')
     expect_menu(page)
@@ -359,6 +359,7 @@ with sync_playwright() as playwright:
     carousel = expect_featured(motion_page, 'Task-Adaptive Humanoid')
     expect(carousel.get_by_role('button', name='Pause slideshow', exact=True)).to_be_visible()
     advance_rotation('Smart Pneumatic Valve')
+    advance_rotation('Nan-011')
     advance_rotation('Task-Adaptive Humanoid')
 
     # Explicit pause remains in effect after keyboard focus and pointer leave.
@@ -386,6 +387,7 @@ with sync_playwright() as playwright:
     expect_featured(motion_page, 'Smart Pneumatic Valve')
     motion_page.evaluate('document.activeElement?.blur()')
     motion_page.mouse.move(0, 0)
+    advance_rotation('Nan-011')
     advance_rotation('Task-Adaptive Humanoid')
     carousel.locator('.carousel-slide[data-active="true"] .project-card').hover()
     advance_slideshow(6000)
@@ -429,8 +431,10 @@ with sync_playwright() as playwright:
         assert abs(track_x() - end_position * width) < 2, 'Track did not settle at the expected real slide'
 
     smooth_move('Next featured project', -1, 'Smart Pneumatic Valve', -2)
+    smooth_move('Next featured project', -1, 'Nan-011', -3)
     # Both wrap directions travel to their neighboring clone before resetting to the real slide.
     smooth_move('Next featured project', -1, 'Task-Adaptive Humanoid', -1)
+    smooth_move('Previous featured project', 1, 'Nan-011', -3)
     smooth_move('Previous featured project', 1, 'Smart Pneumatic Valve', -2)
     smooth_move('Previous featured project', 1, 'Task-Adaptive Humanoid', -1)
     assert not errors, errors

@@ -231,7 +231,7 @@ export const projects = [
       },
     ],
     tags: ["CAD", "Python", "Isaac Sim", "Reinforcement Learning"],
-    featured: false,
+    featured: true,
     art: "humanoid",
     image: "/images/projects/nan-011-quadruped-cad.webp",
     imageAlt:
