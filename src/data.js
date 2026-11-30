@@ -263,6 +263,11 @@ export const projects = [
     tags: ["CAD", "Python", "Simulation", "Wi-Fi Control"],
     featured: false,
     art: "plotter",
+    image: "/images/projects/cnc-plotter-workbench.jpg",
+    imageAlt:
+      "Multicolor CNC plotter on a lab workbench, showing its aluminum frame, marker carousel, and wired control electronics.",
+    imageCaption:
+      "Assembled multicolor CNC plotter with its marker carousel and control electronics.",
   },
   {
     id: "rbe-2001",
