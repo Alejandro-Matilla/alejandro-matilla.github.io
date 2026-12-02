@@ -146,8 +146,8 @@ main:focus { outline: none; }
 .hero h1 > span { display: inline-block; }
 .hero-description { max-width: 570px; margin-top: 30px; color: #b9b9b9; font-size: 18px; line-height: 1.75; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-.hero-portrait { min-width: 0; margin: 0; }
-.hero-portrait img { width: 100%; height: auto; filter: grayscale(1); }
+.hero-photo { min-width: 0; margin: 0; }
+.hero-photo img { width: 100%; height: auto; }
 
 .about { background: #fff; color: #111; }
 .about-grid {
@@ -163,10 +163,14 @@ main:focus { outline: none; }
   letter-spacing: -.045em;
 }
 .about-copy p { max-width: 660px; margin-top: 24px; font-size: 18px; line-height: 1.85; color: #4b4b4b; }
+.about-profile { display: grid; grid-template-columns: clamp(62px, 8vw, 110px) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); margin-top: 24px; }
+.about-portrait { width: 100%; height: auto; filter: grayscale(1); }
+.about-profile p:first-child { margin-top: 0; }
+.about-profile .about-note { margin-top: 14px; font-size: 14px; }
 .education-card { min-width: 0; padding-left: 44px; border-left: 1px solid var(--line); }
 .education-card h3 { font-size: 25px; font-weight: 500; line-height: 1.4; letter-spacing: -.7px; }
 .education-card > p { margin-top: 14px; font-size: 17px; line-height: 1.7; color: #555; }
-.education-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 30px 0 0; }
+.education-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 30px 0 0; }
 .education-facts > div { min-width: 0; }
 .education-facts dt { color: #686868; font-size: 13px; }
 .education-facts dd { margin: 5px 0 0; font-size: 16px; line-height: 1.6; }
@@ -212,18 +216,17 @@ main:focus { outline: none; }
   height: 48px;
   margin: 0;
   padding: 0;
-  border: 1px solid #ffffff70;
-  border-radius: 50%;
-  background: #080808bf;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #fff;
   transform: translateY(-50%);
-  transition: background .2s, color .2s;
 }
 .featured-carousel .carousel-arrow.previous { left: 16px; }
 .featured-carousel .carousel-arrow.next { right: 16px; }
-.featured-carousel .carousel-arrow:hover { background: #fff; color: #111; }
+.featured-carousel .carousel-arrow:hover { background: transparent; color: #fff; }
 .featured-carousel .carousel-arrow:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 6px #111; }
-.featured-carousel .carousel-arrow > svg { width: 20px; height: 20px; }
+.featured-carousel .carousel-arrow > svg { width: 24px; height: 24px; filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #000) drop-shadow(0 1px 2px #000); }
 .featured-carousel .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 30px; padding-top: 14px; border-top: 1px solid #333; }
 .featured-carousel .carousel-count { display: inline-flex; align-items: center; min-height: 44px; color: #aaa; font-size: 13px; font-variant-numeric: tabular-nums; }
 .carousel-dots { display: inline-flex; align-items: center; gap: 9px; }
@@ -389,7 +392,7 @@ main:focus { outline: none; }
 @media (max-width: 760px) {
   .hero-grid { grid-template-columns: 1fr; gap: 42px; min-height: 0; padding-block: 64px; }
   .hero h1 { font-size: clamp(56px, 10vw, 76px); }
-  .hero-portrait { width: 230px; }
+  .hero-photo { width: 230px; }
 }
 
 @media (max-width: 600px) {
@@ -403,13 +406,13 @@ main:focus { outline: none; }
   .hero-role { margin-bottom: 23px; font-size: 13px; }
   .hero-description { margin-top: 25px; font-size: 17px; line-height: 1.75; }
   .hero-actions { margin-top: 28px; }
-  .hero-portrait { width: min(68%, 250px); }
+  .hero-photo { width: min(68%, 250px); }
   .about-grid { padding-block: 64px; gap: 36px; }
   .about-copy h2, .documents h2, .section-heading h2 { font-size: 34px; letter-spacing: -1.3px; }
   .about-copy p { margin-top: 22px; font-size: 17px; line-height: 1.85; }
   .education-card h3 { font-size: 23px; }
   .education-card > p { font-size: 16px; }
-  .education-facts { gap: 22px; }
+  .education-facts { gap: 10px; }
   .education-facts dd { font-size: 15px; }
   .featured { padding-block: 68px; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 30px; }

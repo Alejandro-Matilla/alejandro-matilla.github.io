@@ -96,7 +96,24 @@ def expect_home(page):
     expect(page.locator('#projects, #experience')).to_have_count(0)
     expect(page.locator('#home').get_by_role('link', name='Get in touch', exact=True)).to_have_count(0)
     expect_contact_links(page.locator('.footer-contact-links'))
-    expect(page.locator('#home').get_by_role('img', name='Alejandro Matilla Calvo', exact=True)).to_be_visible()
+    rocket = page.locator('#home').get_by_role('img', name='Rocket standing upright outdoors')
+    expect(rocket).to_be_visible()
+    assert rocket.evaluate("""img => img.decode().then(() =>
+        img.naturalWidth === 1200 && img.naturalHeight === 1600 &&
+        getComputedStyle(img).filter === 'none' &&
+        Math.abs(img.width / img.height - 0.75) < 0.01)""")
+    portrait = page.locator('#about .about-portrait')
+    expect(portrait).to_be_visible()
+    assert portrait.evaluate("""img => img.decode().then(() => img.width <= 110 &&
+        img.getBoundingClientRect().right <= img.nextElementSibling.getBoundingClientRect().left)""")
+    assert page.locator('.education-facts').evaluate("""facts => {
+        const items = [...facts.children];
+        return items.map(item => item.querySelector('dt').textContent).join('|') ===
+            'Degree|GPA|Graduation' && new Set(items.map(item => item.offsetTop)).size === 1;
+    }""")
+    assert page.locator('.about-note').evaluate("""note =>
+        parseFloat(getComputedStyle(note).fontSize) <
+        parseFloat(getComputedStyle(note.previousElementSibling).fontSize)""")
     expect(page.locator('body')).not_to_contain_text('Build it. Understand it. Pass it on.')
     expect(page.locator('body')).not_to_contain_text('Curious by nature.')
     expect(page.locator('body')).not_to_contain_text('Ideas put into practice')
@@ -464,6 +481,9 @@ with sync_playwright() as playwright:
 
     # Keyboard focus and hover prevent an automatic change while reading or operating a slide.
     carousel.get_by_role('button', name='Next featured project', exact=True).focus()
+    motion_page.keyboard.press('Shift+Tab')
+    motion_page.keyboard.press('Tab')
+    assert motion_page.evaluate('document.activeElement.matches(":focus-visible")')
     advance_slideshow(6000)
     expect_featured(motion_page, 'Pneumatic valve')
     motion_page.evaluate('document.activeElement?.blur()')
@@ -520,5 +540,79 @@ with sync_playwright() as playwright:
     smooth_move('Previous featured project', 1, 'GR0X humanoid', -1)
     assert not errors, errors
     print('PASS: smooth horizontal next/previous transitions and seamless forward/backward wraparound')
+    next_button = smooth_carousel.get_by_role('button', name='Next featured project', exact=True)
+    next_button.evaluate('(button) => { button.click(); button.click(); }')
+    expect_featured(smooth_page, 'Nan-011')
+    expect(track).not_to_have_class(re.compile(r'\bis-animated\b'))
+    assert abs(track_x() + 3 * width) < 2
+
+    smooth_carousel.get_by_role('button', name='Play slideshow', exact=True).click()
+    next_button.click()
+    expect_featured(smooth_page, 'GR0X humanoid')
+    smooth_page.mouse.move(0, 0)
+    expect(smooth_carousel.locator('.carousel-slide[data-active="true"]')).to_contain_text(
+        'Pneumatic valve', timeout=4200)
+    assert next_button.evaluate('button => button === document.activeElement')
+
+    # Headless Chromium can keep every tab visible. Exercise visibility events
+    # explicitly in that case, after switching between two real tabs.
+    other_tab = smooth_context.new_page()
+    other_tab.bring_to_front()
+    if not smooth_page.evaluate('document.hidden'):
+        smooth_page.evaluate("""() => {
+          Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+          document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+    current = smooth_carousel.locator('.carousel-slide[data-active="true"]')
+    expect(current).not_to_have_attribute('aria-label', '')
+    held_slide = current.get_attribute('aria-label')
+    smooth_page.wait_for_timeout(3200)
+    expect(current).to_have_attribute('aria-label', held_slide)
+    smooth_page.bring_to_front()
+    smooth_page.evaluate("""() => {
+      if (Object.hasOwn(document, 'hidden')) {
+        delete document.hidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+      }
+    }""")
+    expect(current).not_to_have_attribute('aria-label', held_slide, timeout=4200)
     smooth_context.close()
+
+    touch_context = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True,
+                                        is_mobile=True, reduced_motion='reduce')
+    if args.offline_preview:
+        touch_context.route(base_url + '**', lambda route: route.fulfill(
+            status=200, content_type='text/html', body=preview_html))
+    touch_page = touch_context.new_page()
+    touch_page.goto(base_url + '#/', wait_until='networkidle')
+    touch_carousel = expect_featured(touch_page, 'GR0X humanoid')
+    image = touch_carousel.locator('.carousel-slide[data-active="true"] .project-image')
+    image.scroll_into_view_if_needed()
+    session = touch_context.new_cdp_session(touch_page)
+
+    def swipe(direction):
+        frame = image.bounding_box()
+        x = frame['x'] + frame['width'] / 2
+        y = frame['y'] + frame['height'] / 2
+        session.send('Input.dispatchTouchEvent', {
+            'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y}]})
+        for distance in (30, 60, 100):
+            session.send('Input.dispatchTouchEvent', {
+                'type': 'touchMove', 'touchPoints': [{'x': x + distance * direction, 'y': y}]})
+        session.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+
+    swipe(1)
+    expect_featured(touch_page, 'Nan-011')
+    swipe(-1)
+    expect_featured(touch_page, 'GR0X humanoid')
+    # Start the tap test on a fresh page, clear of the swipe's scroll gesture.
+    touch_page.reload(wait_until='networkidle')
+    touch_carousel.get_by_role('button', name='Play slideshow', exact=True).tap()
+    expect(touch_carousel.get_by_role('button', name='Pause slideshow', exact=True)).to_be_visible()
+    touch_carousel.get_by_role('button', name='Next featured project', exact=True).tap()
+    expect_featured(touch_page, 'Pneumatic valve')
+    expect(touch_carousel.locator('.carousel-slide[data-active="true"]')).to_contain_text(
+        'Nan-011', timeout=4200)
+    touch_context.close()
+    print('PASS: rapid clicks, pointer focus recovery, tab return, and touch swipes and taps')
     browser.close()

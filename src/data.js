@@ -5,7 +5,7 @@ export const profile = {
   role: "Robotics & Mechanical Engineering Student",
   intro: "I study robotics and mechanical engineering at WPI. I’m graduating in 2028 and work on humanoid research, mechanical design, and my own robots.",
   description:
-    "I work on the GR0X humanoid research project and design my own quadruped, Nan-011. I also designed the frame brackets and belt-tensioning mechanism for our club’s CNC plotter. I usually start in CAD, then make and assemble the parts and test how they work.",
+    "I am Alejandro Matilla Calvo. Born in Spain but living the dream studying in the US. I am very keen on robotics from an early age and have the chance to develop my own projects now studying at WPI. Currently, the projects I am most passionate about developing are GR-0X's NOVA and NAN-011, a humanoid with adaptable morphology and a quadbot trained on Isaac Lab.",
   location: "Greater Boston, Massachusetts",
   email: "alejandromatillacalvo@gmail.com",
   linkedin: "https://www.linkedin.com/in/alejandro-matilla-calvo-0438b7351/",
@@ -69,10 +69,6 @@ export const projects = [
       }
     ],
     references: [
-      {
-        label: "GR0X project background — Juan Pablo Espinosa Chessal",
-        url: "https://juan-pablo-espinosa.github.io/gr0x/"
-      },
       {
         label: "ALMaS Research Group",
         url: "https://almaswpi.github.io/"

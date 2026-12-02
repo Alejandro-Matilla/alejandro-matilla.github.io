@@ -124,6 +124,8 @@ function FeaturedCarousel() {
   const [trackPosition, setTrackPosition] = useState(count > 1 ? 1 : 0);
   const positionRef = useRef(trackPosition);
   const movingRef = useRef(false);
+  const pendingMoves = useRef([]);
+  const pointerFocus = useRef(false);
   const gestureRef = useRef(null);
   const suppressClickRef = useRef(false);
   const [isMoving, setIsMoving] = useState(false);
@@ -139,7 +141,8 @@ function FeaturedCarousel() {
   );
   const [isHovered, setIsHovered] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
-  const advancing = isPlaying && !isHovered && !focusPaused;
+  const [isHidden, setIsHidden] = useState(false);
+  const advancing = isPlaying && !isHovered && !focusPaused && !isHidden;
 
   const finishMovement = useCallback(() => {
     if (!movingRef.current) return;
@@ -172,9 +175,45 @@ function FeaturedCarousel() {
     [count, prefersReducedMotion],
   );
 
+  function requestMove(direction) {
+    if (movingRef.current || pendingMoves.current.length) {
+      pendingMoves.current.push(direction);
+    } else {
+      move(direction);
+    }
+  }
+
+  useEffect(() => {
+    if (isMoving || isHidden || !pendingMoves.current.length) return;
+    // Paint the settled position without a transition before starting the next move.
+    let frame = window.requestAnimationFrame(() => {
+      frame = window.requestAnimationFrame(() => {
+        const direction = pendingMoves.current.shift();
+        move(direction);
+        if (prefersReducedMotion) pendingMoves.current.splice(0).forEach(move);
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [isMoving, isHidden, move, prefersReducedMotion]);
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      setIsHidden(document.hidden);
+      if (document.hidden) {
+        setIsHovered(false);
+        finishMovement();
+      }
+    };
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => document.removeEventListener("visibilitychange", updateVisibility);
+  }, [finishMovement]);
+
   useEffect(() => {
     if (!advancing || count < 2) return;
-    const timer = window.setInterval(() => move(1), 3000);
+    const timer = window.setInterval(() => {
+      if (!pendingMoves.current.length) move(1);
+    }, 3000);
     return () => window.clearInterval(timer);
   }, [advancing, activeIndex, count, move]);
 
@@ -224,21 +263,30 @@ function FeaturedCarousel() {
         if (event.pointerType === "mouse") setIsHovered(true);
       }}
       onPointerLeave={() => setIsHovered(false)}
+      onPointerDownCapture={() => {
+        pointerFocus.current = true;
+        setFocusPaused(false);
+      }}
       onFocusCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          setFocusPaused(true);
+        setFocusPaused(!pointerFocus.current && event.target.matches(":focus-visible"));
+      }}
+      onKeyDownCapture={() => {
+        pointerFocus.current = false;
+        setFocusPaused(true);
       }}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          pointerFocus.current = false;
           setFocusPaused(false);
+        }
       }}
     >
       <div className="carousel-stage">
         <button
           className="carousel-arrow previous"
           aria-label="Previous featured project"
-          aria-disabled={isMoving || count < 2}
-          onClick={() => move(-1)}
+          disabled={count < 2}
+          onClick={() => requestMove(-1)}
         >
           <Icon name="right" style={{ transform: "rotate(180deg)" }} />
         </button>
@@ -266,11 +314,11 @@ function FeaturedCarousel() {
               Math.abs(distanceX) > Math.abs(distanceY) * 1.5
             ) {
               suppressClickRef.current = true;
-              move(distanceX < 0 ? 1 : -1);
+              requestMove(distanceX < 0 ? 1 : -1);
             }
           }}
           onClickCapture={(event) => {
-            if (!suppressClickRef.current) return;
+            if (!suppressClickRef.current || event.detail === 0) return;
             event.preventDefault();
             event.stopPropagation();
             suppressClickRef.current = false;
@@ -310,8 +358,8 @@ function FeaturedCarousel() {
         <button
           className="carousel-arrow next"
           aria-label="Next featured project"
-          aria-disabled={isMoving || count < 2}
-          onClick={() => move(1)}
+          disabled={count < 2}
+          onClick={() => requestMove(1)}
         >
           <Icon name="right" />
         </button>
@@ -435,26 +483,32 @@ function HomePage() {
               <a className="button" href="#featured">View my projects <Icon name="right" size={18} /></a>
             </div>
           </div>
-          {profile.portrait && (
-            <figure className="hero-portrait">
-              <img src={publicAsset(profile.portrait)} alt={profile.fullName} width="1200" height="1600" fetchPriority="high" />
-            </figure>
-          )}
+          <figure className="hero-photo">
+            <img src={publicAsset("/images/rocket.webp")} alt="Rocket standing upright outdoors" width="1200" height="1600" fetchPriority="high" />
+          </figure>
         </div>
       </section>
       <section className="about" id="about" aria-labelledby="about-title">
         <div className="about-grid container">
           <div className="about-copy">
             <h2 id="about-title">About me</h2>
-            <p>{profile.description}</p>
+            <div className="about-profile">
+              {profile.portrait && (
+                <img className="about-portrait" src={publicAsset(profile.portrait)} alt={profile.fullName} width="1200" height="1600" />
+              )}
+              <div>
+                <p>{profile.description}</p>
+                <p className="about-note">Looking for engineering and research internships to keep growing my knowledge and help develop new technologies.</p>
+              </div>
+            </div>
           </div>
           <div className="education-card">
             <h3>{study.institution}</h3>
             <p>Robotics Engineering & Mechanical Engineering</p>
             <dl className="education-facts">
               <div><dt>Degree</dt><dd>Dual B.S.</dd></div>
-              <div><dt>Graduation</dt><dd>May 2028</dd></div>
-              <div><dt>GPA</dt><dd>4.00 / 4.00</dd></div>
+              <div><dt>GPA</dt><dd>{study.gpa}</dd></div>
+              <div><dt>Graduation</dt><dd>{profile.graduation}</dd></div>
             </dl>
           </div>
         </div>

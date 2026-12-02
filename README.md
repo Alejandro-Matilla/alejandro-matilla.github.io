@@ -15,7 +15,7 @@ The featured carousel slides every three seconds. It has controls inside the ima
 
 Edit `src/data.js` for the introduction, education, projects, and publications. Keep the personal contribution bullets separate from team context. Technical results and performance figures should come from Alejandro's descriptions or a supplied source. Distinguish current hardware and testing from planned work.
 
-The GR0X page links team background from Juan Pablo Espinosa Chessal's project site. Alejandro's role comes from his résumé and own descriptions. Valve and CNC explanations incorporate his account of the design iterations, brackets, and belt tensioner. The résumé's autonomous mobile robot entry is the existing RBE 3002 project.
+Alejandro's role comes from his résumé and own descriptions. Valve and CNC explanations incorporate his account of the design iterations, brackets, and belt tensioner. The résumé's autonomous mobile robot entry is the existing RBE 3002 project.
 
 Project media live in `public/images/`. Each primary photo has `image`, `imageAlt`, `imageCaption`, `imageWidth`, and `imageHeight`. Gallery entries have `src`, `alt`, `caption`, `width`, and `height`. Use the original file's native dimensions to reserve the right space before lazy loading. Captions identify actual photographs, CAD views, and analysis figures.
 
