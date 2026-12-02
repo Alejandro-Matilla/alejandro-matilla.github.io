@@ -104,8 +104,14 @@ def expect_home(page):
         Math.abs(img.width / img.height - 0.75) < 0.01)""")
     portrait = page.locator('#about .about-portrait')
     expect(portrait).to_be_visible()
-    assert portrait.evaluate("""img => img.decode().then(() => img.width <= 110 &&
+    assert portrait.evaluate("""img => img.decode().then(() => img.width >= img.parentElement.clientWidth * 0.31 &&
         img.getBoundingClientRect().right <= img.nextElementSibling.getBoundingClientRect().left)""")
+    assert page.locator('#about-title').evaluate('''heading => {
+        const title = heading.getBoundingClientRect();
+        const copy = heading.nextElementSibling.getBoundingClientRect();
+        const photo = heading.parentElement.previousElementSibling.getBoundingClientRect();
+        return title.left === copy.left && copy.left > photo.right && copy.top > photo.top;
+    }''')
     assert page.locator('.education-facts').evaluate("""facts => {
         const items = [...facts.children];
         return items.map(item => item.querySelector('dt').textContent).join('|') ===

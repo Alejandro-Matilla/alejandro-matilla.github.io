@@ -491,12 +491,12 @@ function HomePage() {
       <section className="about" id="about" aria-labelledby="about-title">
         <div className="about-grid container">
           <div className="about-copy">
-            <h2 id="about-title">About me</h2>
             <div className="about-profile">
               {profile.portrait && (
                 <img className="about-portrait" src={publicAsset(profile.portrait)} alt={profile.fullName} width="1200" height="1600" />
               )}
               <div>
+                <h2 id="about-title">About me</h2>
                 <p>{profile.description}</p>
                 <p className="about-note">Looking for engineering and research internships to keep growing my knowledge and help develop new technologies.</p>
               </div>
