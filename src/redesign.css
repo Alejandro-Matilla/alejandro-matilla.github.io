@@ -164,7 +164,7 @@ main:focus { outline: none; }
 }
 .about-copy p { max-width: 660px; margin-top: 24px; font-size: 18px; line-height: 1.85; color: #4b4b4b; }
 .about-profile { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); align-items: start; gap: clamp(14px, 2vw, 28px); }
-.about-portrait { width: 100%; height: auto; filter: grayscale(1); }
+.about-portrait { width: 100%; height: auto; }
 .about-profile .about-note { margin-top: 14px; font-size: 14px; }
 .education-card { min-width: 0; padding-left: 44px; border-left: 1px solid var(--line); }
 .education-card h3 { font-size: 25px; font-weight: 500; line-height: 1.4; letter-spacing: -.7px; }
