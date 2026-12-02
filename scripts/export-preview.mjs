@@ -72,7 +72,7 @@ await collect(path.join(root, "public"));
 const bootstrap = `globalThis.__PORTFOLIO_ASSETS__ = Object.fromEntries(Object.entries(${JSON.stringify(assets)}).map(([name,asset]) => [name,URL.createObjectURL(new Blob([Uint8Array.from(atob(asset.base64),c=>c.charCodeAt(0))],{type:asset.mime}))]));`;
 const favicon = assets["/favicon.svg"];
 const html = `<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171919"><title>${profile.fullName} — Portfolio Preview</title><link rel="icon" href="data:${favicon.mime};base64,${favicon.base64}"><style>${css.replace(/<\/style/gi, "<\\/style")}</style></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080808"><title>${profile.fullName} — Portfolio Preview</title><link rel="icon" href="data:${favicon.mime};base64,${favicon.base64}"><style>${css.replace(/<\/style/gi, "<\\/style")}</style></head>
 <body><div id="root"></div><script>${(bootstrap + "\n" + js).replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 await mkdir(path.dirname(destination), { recursive: true });
 await writeFile(destination, html);

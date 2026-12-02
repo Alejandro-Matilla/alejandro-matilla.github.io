@@ -114,7 +114,13 @@ def inspect_build(dist):
     sitemap = ElementTree.parse(dist / "sitemap.xml")
     locations = [element.text for element in sitemap.iter() if element.tag.rsplit("}", 1)[-1] == "loc"]
     assert locations == [CANONICAL], "Hash views are not separate sitemap URLs"
-    print("PASS: name metadata, canonical, valid identity data, sharing image, robots, and sitemap")
+    verification_files = list((ROOT / "public").glob("google*.html"))
+    assert verification_files, "Preserve the supplied Search Console verification file"
+    for verification in verification_files:
+        assert (dist / verification.name).read_bytes() == verification.read_bytes(), (
+            "The deployed verification file must match the supplied file"
+        )
+    print("PASS: name metadata, canonical, identity data, sharing image, robots, sitemap, and Google verification")
 
 
 def inspect_browser(base_url):
@@ -139,6 +145,8 @@ def inspect_browser(base_url):
         resume = static_page.get_by_role("link", name="Download resume", exact=True)
         expect(resume).to_be_visible()
         assert resume.get_attribute("href").endswith("Alejandro-Matilla-Resume.pdf")
+        assert resume.get_attribute("download") == "Alejandro-Matilla-Calvo-Resume.pdf"
+        expect(static_page.locator("#documents").get_by_role("link", name="View résumé", exact=True)).to_be_visible()
         static_context.close()
         print("PASS: JavaScript-disabled homepage exposes the name, education, featured work, and resume")
 
@@ -152,6 +160,12 @@ def inspect_browser(base_url):
         expect(page.locator("h1")).to_have_count(1)
         expect(page.locator("h1")).to_have_text(re.compile(r"^Nan-011\.?$"))
         expect(page.locator("#home")).to_have_count(0)
+        expect(page.locator(".detail-summary").get_by_role("heading", name="What I worked on", exact=True)).to_be_visible()
+        expect(page.locator(".contribution-list li")).not_to_have_count(0)
+        expect(page.locator(".project-notes").get_by_role("heading", name="Project details", exact=True)).to_be_visible()
+        assert page.locator(".project-gallery").evaluate(
+            'element => Boolean(element.compareDocumentPosition(document.querySelector(".project-notes")) & Node.DOCUMENT_POSITION_FOLLOWING)'
+        )
         page.get_by_role("link", name=f"amc. — {NAME}, home", exact=True).click()
         expect(page.locator("h1")).to_have_text(re.compile(r"^Alejandro\s*Matilla\s*Calvo\.?$"))
         expect(page).to_have_title(re.compile(r"^Alejandro Matilla Calvo"))
@@ -162,7 +176,7 @@ def inspect_browser(base_url):
         carousel.get_by_role("button", name="Next featured project", exact=True).click()
         expect(active.locator("h3")).not_to_have_text(first_title)
         page.get_by_role("button", name="Open navigation", exact=True).click()
-        dialog = page.get_by_role("dialog")
+        dialog = page.get_by_role("dialog", name="amc.", exact=True)
         expect(dialog).to_be_visible()
         dialog.get_by_role("link", name="Projects", exact=True).click()
         expect(page.locator("main [data-category]")).to_have_count(3)

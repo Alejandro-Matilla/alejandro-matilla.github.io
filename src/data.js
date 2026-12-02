@@ -3,15 +3,15 @@ export const profile = {
   fullName: "Alejandro Matilla Calvo",
   portrait: "/images/portrait.webp",
   role: "Robotics & Mechanical Engineering Student",
-  tagline: "Exploring how robots move, adapt, and interact with the world.",
+  intro: "I study robotics and mechanical engineering at WPI. I’m graduating in 2028 and work on humanoid research, mechanical design, and my own robots.",
   description:
-    "I study robotics and mechanical engineering at Worcester Polytechnic Institute. My work brings together mechanical design, embedded systems, and robot control—from adaptable robots to smart pneumatic actuators.",
+    "I work on the GR0X humanoid research project and design my own quadruped, Nan-011. I also designed the frame brackets and belt-tensioning mechanism for our club’s CNC plotter. I usually start in CAD, then make and assemble the parts and test how they work.",
   location: "Greater Boston, Massachusetts",
   email: "alejandromatillacalvo@gmail.com",
   linkedin: "https://www.linkedin.com/in/alejandro-matilla-calvo-0438b7351/",
   graduation: "May 2028",
   publicationStatus:
-    "My research is ongoing, and our team is working toward our first publication.",
+    "I’m working toward my first publication.",
 };
 
 export const education = [
@@ -22,13 +22,14 @@ export const education = [
     degree: "B.S. in Robotics Engineering & B.S. in Mechanical Engineering",
     period: "Expected May 2028",
     description:
-      "Studying the mechanics, electronics, and software that make robotic systems possible, with coursework spanning thermodynamics, fluids, embedded systems, and object-oriented design.",
+      "I’m working toward two bachelor’s degrees at WPI: robotics engineering and mechanical engineering. My coursework covers mechanics, control, embedded systems, and sensor data analysis.",
+    gpa: "4.00 / 4.00",
     courses: [
       "Thermodynamics",
       "Fluids",
-      "Object-Oriented Design",
       "Embedded Systems",
       "Heat Transfer",
+      "Sensor Data Analysis",
     ],
     honors: "Dean’s List",
   },
@@ -37,70 +38,88 @@ export const education = [
 export const projects = [
   {
     id: "adaptable-morphology",
-    title: "Task-Adaptive Humanoid",
+    title: "GR0X humanoid",
     category: "research",
     eyebrow: "Undergraduate Robotics Research · WPI",
     period: "August 2026 — Present",
     status: "In progress",
     description:
-      "Contributing to NOVA, the GR0X team’s humanoid at WPI, which explores how adaptable morphology can improve performance across different tasks and environments.",
+      "At WPI’s ALMaS Research Group, I work on NOVA, a humanoid designed to change its body configuration for different tasks.",
     details: [
-      "Contribute to the humanoid’s mechanical design, manufacturing, and assembly.",
-      "Check SolidWorks assemblies for tolerances and range of motion, and use finite element analysis to evaluate parts against a minimum factor of safety of 2.",
-      "Build and evaluate prototypes before fabricating parts for assembly.",
+      "I design, 3D print, and assemble mechanical components for the robot.",
+      "I use SolidWorks and FEA to check fit, range of motion, and structural integrity under load.",
+      "I’m also working on reinforcement-learning navigation and control, progressing from teleoperation toward autonomy."
     ],
     sections: [
       {
-        heading: "Task-dependent morphology",
-        body: "The research explores how a humanoid can adapt its morphology to the demands of a task. One goal is to understand how different configurations affect locomotion and manipulation.",
+        heading: "Why change the robot’s body?",
+        body: "GR0X is studying how a humanoid could change its morphology to suit a task. A configuration that is useful for walking may not be the best one for lifting or reaching. NOVA uses an adjustable lower-body design to investigate those trade-offs. I joined the project in August 2026."
       },
       {
-        heading: "From CAD to two hardware prototypes",
-        body: "GR0X is part of WPI’s ALMaS Research Group. The team went through five CAD iterations before building NOVA v1 and presented the first hardware at WPI’s Undergraduate Research Projects Showcase in April 2026. NOVA v2 followed with a redesigned, fully assembled lower body while a second student project team works on the upper body.",
+        heading: "My mechanical work",
+        body: "I check assemblies in SolidWorks before parts are made, looking at tolerances, fit, and the motion we need. I use finite element analysis to evaluate parts against a minimum factor of safety of 2. PLA prototypes help catch fit problems before we make carbon-fiber-filament parts. I also work on manufacturing and assembly, including threaded inserts and machined aluminum extrusion."
       },
       {
-        heading: "Mechanical development",
-        body: "The first phase focuses on mechanical design and fabrication. CAD assemblies help check fit and the desired motion before stress analysis and printing. PLA prototypes reveal where real-world tolerances need adjustment; checked parts are then printed in carbon-fiber filament and assembled. We are currently testing movement on one leg.",
+        heading: "The team’s hardware",
+        body: "The team built and tested one leg for NOVA v1. Those tests exposed strength and motion-limit problems, so the lower body was redesigned for NOVA v2. The current lower body is assembled, while the upper body is still in development."
       },
       {
-        heading: "Locomotion in simulation",
-        body: "The team trained a reinforcement-learning walking policy in Isaac Lab. In the reported simulation tests, the policy continued walking as physical parameters such as mass and friction varied and the robot received random pushes. Transferring the policy to the physical robot is a next step.",
+        heading: "Control and the next stage",
+        body: "My current research also includes learning-based navigation and control, with the longer-term goal of giving the robot higher-level task autonomy. The team has trained walking policies in Isaac Lab and tested them in simulation with changes in physical parameters and random pushes. Getting that control onto the physical robot is a separate stage: hardware limits, the emergency stop, and fault handling need to be validated before walking trials."
+      }
+    ],
+    references: [
+      {
+        label: "GR0X project background — Juan Pablo Espinosa Chessal",
+        url: "https://juan-pablo-espinosa.github.io/gr0x/"
       },
       {
-        heading: "Planned control and integration",
-        body: "I plan to join the reinforcement learning team to develop a walking policy that works across different robot configurations. Later stages include simulation-to-real transfer, upper-body assembly and teleoperation, and integration of upper- and lower-body control. A longer-term goal is a hierarchy in which a vision-language-action (VLA) agent interprets commands and a locomotion policy produces the joint motions.",
-      },
+        label: "ALMaS Research Group",
+        url: "https://almaswpi.github.io/"
+      }
     ],
     tags: ["Mechanical Design", "SolidWorks", "FEA", "Additive Manufacturing"],
     featured: true,
     art: "adaptive",
     image: "/images/projects/humanoid-leg-test-rig.webp",
+    imageWidth: 1142,
+    imageHeight: 1522,
     imageAlt:
       "Assembled humanoid leg with motors, wiring, and a foot mounted in an aluminum test frame.",
     imageCaption: "Humanoid leg extended vertically in its lab test rig.",
     gallery: [
       {
         src: "/images/projects/humanoid-leg-bent.webp",
+        width: 1090,
+        height: 1454,
         alt: "Humanoid leg mounted in the same aluminum test rig with the knee bent.",
         caption: "Humanoid leg in the test rig with the knee bent.",
       },
       {
         src: "/images/projects/humanoid-support-fea.webp",
+        width: 437,
+        height: 279,
         alt: "Finite element analysis view of a humanoid actuator support with a central circular opening.",
         caption: "FEA view of an actuator support.",
       },
       {
         src: "/images/projects/humanoid-mount-fea.webp",
+        width: 512,
+        height: 370,
         alt: "Finite element analysis view of a mounting plate with a large circular opening and bolt holes.",
         caption: "FEA view of a mounting plate.",
       },
       {
         src: "/images/projects/humanoid-circular-plate-fea.webp",
+        width: 512,
+        height: 333,
         alt: "Finite element analysis view of a circular plate with a central hole and perimeter openings.",
         caption: "FEA view of a circular structural plate.",
       },
       {
         src: "/images/projects/humanoid-simulation-view.webp",
+        width: 1280,
+        height: 591,
         alt: "Humanoid model shown in a simulation environment.",
         caption: "Humanoid model in a simulation view.",
       },
@@ -108,57 +127,73 @@ export const projects = [
   },
   {
     id: "pneumatic-actuators",
-    title: "Smart Pneumatic Valve",
+    title: "Pneumatic valve",
     category: "research",
     eyebrow: "Undergraduate Mechanical Engineering Research · WPI Gateway Labs",
     period: "September 2025 — May 2026",
     status: "Research design",
     description:
-      "An electrically actuated pneumatic valve concept that uses heated TPE to open an air channel.",
+      "I designed the full mechanical assembly of an electrically actuated pneumatic valve, using a heated TPU element to control an air channel.",
     details: [
-      "Designed a pneumatic valve around a TPE element, a PLA housing, and a silicone sealing head.",
-      "Iterated on the mechanical design in Autodesk Fusion to use thermal expansion for electrical actuation.",
-      "Collaborated with a mechanical engineering PhD student to implement the valve and actuate pneumatic cells individually.",
+      "I did the whole mechanical design, including the valve element and its casing.",
+      "I worked through several heating methods, from a two-material strip to a wire embedded during printing.",
+      "I tested how the TPU deformed as it heated and how airflow affected the response."
     ],
     sections: [
       {
-        heading: "Valve construction",
-        body: "The TPE valve element contains a channel for a 0.1 mm-diameter wire and a sealing head made from silicone gel. A cylindrical PLA housing supports the valve and includes a bottom opening. A TPE top cover uses two bolts for electrical connections while keeping the enclosure airtight.",
+        heading: "The mechanical design",
+        body: "I worked with a mechanical engineering PhD student on the actuator, and I did the whole mechanical design of the valve and casing. My first version used a square casing, but it did not work well. I changed to a cylindrical casing, which worked better. The goal was to use thermal expansion to move the valve and control airflow."
       },
       {
-        heading: "Actuation concept",
-        body: "Power applied through the bolts heats the wire to approximately 60°C. The proposed mechanism uses the resulting expansion of the TPE to bend the valve upward, open the bottom hole, and allow air to flow. With power removed, the wire cools and the valve returns to its sealed position. The design can be controlled by a microcontroller or a simple on/off power source.",
+        heading: "A two-material strip",
+        body: "I first tried a strip made from PLA and TPU. The idea was that the two materials would expand by different amounts when heated, causing the strip to bend. It did bend, but the deformation was too small for the movement the valve needed."
       },
       {
-        heading: "Design goals",
-        body: "The design focuses on low cost, low weight, a compact enclosure, and reliable pneumatic actuation.",
+        heading: "Heating the surface",
+        body: "I then tried a TPU piece with a resistor printed on its surface. The problem was getting the heat into the TPU: too much of it went into the surrounding air instead of the part."
       },
+      {
+        heading: "Embedding the wire",
+        body: "For the next version, I paused the print, placed a small-gauge wire inside the valve, and resumed printing around it. The fabrication process was straightforward. The wire heated up and the surrounding TPU expanded, so the heat was being applied from inside the part."
+      },
+      {
+        heading: "The thermal challenge",
+        body: "Heating the embedded wire made the TPU expand, but the actuation was slow. Adding more heat could melt the TPU around the wire without producing the movement I wanted. Air flowing through the valve also cooled the part, working against the heating used to actuate it."
+      }
     ],
     tags: [
       "Autodesk Fusion",
       "Pneumatic Actuation",
-      "TPE",
-      "Thermal Expansion",
+      "TPU",
+      "Thermal Expansion"
     ],
     featured: true,
     art: "pneumatic",
     image: "/images/projects/pneumatic-valve-flexible-element.webp",
+    imageWidth: 785,
+    imageHeight: 305,
     imageAlt:
       "CAD rendering of a four-armed valve element with a raised central section.",
     imageCaption: "Four-armed valve element in CAD.",
     gallery: [
       {
         src: "/images/projects/pneumatic-valve-operation-sketch.webp",
+        width: 1920,
+        height: 685,
         alt: "Two hand-drawn cross sections showing a valve element seated and deflected above a bottom opening.",
         caption: "Hand-drawn concept for closed and open valve positions.",
       },
       {
         src: "/images/projects/pneumatic-valve-housing.webp",
+        width: 907,
+        height: 700,
         alt: "CAD rendering of a cylindrical valve housing with a central port in its base.",
         caption: "Cylindrical valve housing and bottom port.",
       },
       {
         src: "/images/projects/pneumatic-valve-top-cover.webp",
+        width: 551,
+        height: 470,
         alt: "CAD rendering of a valve top cover with two connection bolts beside a central cylinder.",
         caption: "Top cover with two electrical connection bolts.",
       },
@@ -166,26 +201,30 @@ export const projects = [
   },
   {
     id: "variable-contact-sole",
-    title: "Variable Contact-Area Humanoid Sole",
+    title: "Humanoid foot sole",
     category: "research",
     eyebrow: "Humanoid Foot Design Research",
     period: null,
     status: "In progress",
     description:
-      "Developing a modular humanoid foot sole with sensing, cushioning, and a tread designed to vary contact area as the foot rolls.",
+      "I’m designing a humanoid foot sole whose effective contact area changes as the foot rolls through a step, with separate layers for sensing, cushioning, and ground contact.",
     details: [
-      "Design a modular sole that separates sensing, cushioning, and ground contact into distinct layers.",
-      "Explore a tread pattern intended to change the effective contact area during the rolling motion of a step.",
+      "I’m developing a modular sole with separate sensing, cushioning, and tread layers.",
+      "I’m exploring a contact pattern that changes how the sole meets the ground during a step."
     ],
     sections: [
       {
-        heading: "Layered sole design",
-        body: "The design separates the sensor layer into sections to isolate each sensor’s sensing area. A cushion layer is intended to protect the sensors and reduce impact on the joints, while a final tread layer provides ground contact. The current, simpler design uses a regular tread pattern.",
+        heading: "What the sole needs to do",
+        body: "A humanoid foot changes its contact with the ground as it rolls from one part of a step to the next. I want the sole’s geometry to account for that motion, while keeping useful contact measurements and reducing impact on the robot’s sensors and joints."
       },
       {
-        heading: "Planned contact pattern and sensing",
-        body: "We are working toward a sinusoidal tread pattern that changes the effective area of contact as the foot rolls, with the aim of increasing friction where it is needed during a step. Planned sensor connections to an ESP controller would provide roll and pitch values.",
+        heading: "A modular design",
+        body: "The design has separate sensing, cushion, and tread layers. The sensing layer is divided into regions so that each sensor has its own contact area. The cushion is intended to protect the sensors and reduce impact, and the tread is the part that meets the ground. Keeping these functions separate should make the sole easier to revise and test."
       },
+      {
+        heading: "What I’m developing next",
+        body: "The current design uses a simpler regular tread pattern. I’m working toward a sinusoidal pattern that varies effective contact area as the foot rolls, with friction during the step as one of the design goals. The sensing plan is to connect the regions to an ESP controller and compare their readings to estimate the foot’s roll and pitch."
+      }
     ],
     tags: [
       "Humanoid Robotics",
@@ -196,12 +235,16 @@ export const projects = [
     featured: false,
     art: "sole",
     image: "/images/projects/humanoid-sole-sinusoidal-model.webp",
+    imageWidth: 550,
+    imageHeight: 305,
     imageAlt:
       "Three-dimensional plot of a sinusoidal surface with contact-point paths shown above it.",
     imageCaption: "Sinusoidal contact-surface model and contact paths.",
     gallery: [
       {
         src: "/images/projects/humanoid-sole-layered-design.jpg",
+        width: 1784,
+        height: 2048,
         alt: "Hand-drawn modular sole design showing cushion, sensor, and tread layers, with side and top views.",
         caption:
           "Modular sole sketch showing the layers and current regular tread pattern.",
@@ -216,31 +259,36 @@ export const projects = [
     period: "June 2026 — Present",
     status: "In progress",
     description:
-      "An in-progress quadruped robot project combining mechanical design, electronics packaging, and simulation for future autonomous navigation.",
+      "Nan-011 is my quadruped robot project. I’ve designed its body and leg layout, and I’m working on compact electronics and simulation before autonomous control.",
     details: [
-      "Designed the quadruped’s body and four-leg layout in CAD.",
-      "Set up a scene with multiple instances of Nan-011 in Isaac Sim.",
+      "I designed the body and four-leg layout in CAD.",
+      "I’m developing an electronics architecture that fits inside the body.",
+      "I’m setting up Isaac Sim as a starting point for learning-based control."
     ],
     sections: [
       {
-        heading: "Mechanical design and electronics",
-        body: "The CAD model places four legs around a rounded central body. The electronics architecture is still in development. The goal is to fit the electronics needed for the robot’s capabilities within the compact body.",
+        heading: "Mechanical design",
+        body: "I started with the robot’s overall shape: a rounded central body with four legs around it. The next constraint is packaging. The body needs to leave enough room for the electronics required to control the robot, so the mechanical layout and electronics architecture have to develop together."
       },
       {
-        heading: "Simulation and autonomy",
-        body: "The Isaac Sim scene shows multiple copies of the quadruped arranged in a grid. The next goal is to use reinforcement learning to develop autonomous navigation and decision-making in simulation.",
-      },
+        heading: "Simulation before autonomy",
+        body: "I’ve set up multiple instances of Nan-011 in Isaac Sim. I’m using that scene as a starting point for reinforcement-learning control, with autonomous navigation and decision-making as the next goal."
+      }
     ],
     tags: ["CAD", "Python", "Isaac Sim", "Reinforcement Learning"],
     featured: true,
     art: "humanoid",
     image: "/images/projects/nan-011-quadruped-cad.webp",
+    imageWidth: 1282,
+    imageHeight: 880,
     imageAlt:
       "CAD rendering of the Nan-011 quadruped with four legs around a rounded body.",
     imageCaption: "Nan-011 quadruped CAD model.",
     gallery: [
       {
         src: "/images/projects/nan-011-simulation-instances.webp",
+        width: 879,
+        height: 531,
         alt: "Simulation interface displaying many yellow Nan-011 quadruped models arranged on a grid.",
         caption: "Multiple quadruped instances in a simulation scene.",
       },
@@ -254,16 +302,36 @@ export const projects = [
     period: "September 2025 — May 2026",
     status: "Completed",
     description:
-      "A Wi-Fi-controlled CNC plotter with a multicolor barrel and hardware designed around available club materials.",
+      "For this club CNC plotter, I designed the brackets that join the frame and a mechanism for tensioning the drive belt.",
     details: [
-      "Developed a plotter that holds several colors in a barrel and receives commands from a device connected to the ESP’s Wi-Fi.",
-      "Designed a custom clip compatible with both imperial and metric T-slots.",
-      "Worked on actuation using coordinates provided by an algorithm.",
+      "I designed brackets to join imperial and metric aluminum extrusions.",
+      "I designed a belt-tensioning mechanism to help set up the drive belt."
     ],
-    tags: ["CAD", "Python", "Simulation", "Wi-Fi Control"],
+    sections: [
+      {
+        heading: "Joining the frame",
+        body: "Our club had both imperial and metric aluminum extrusions available. I designed brackets that could join them in the plotter’s frame, letting us use that existing stock in the build. The brackets worked well on the assembled machine."
+      },
+      {
+        heading: "Setting up the drive belt",
+        body: "I also designed a mechanism for tensioning the drive belt to help with its setup. Both the brackets and the tensioning mechanism worked well in the assembled plotter."
+      },
+      {
+        heading: "My first larger build",
+        body: "This was my first larger build. I worked on parts that had to fit the actual frame materials and drive system we were using, and then saw them used in the assembled plotter."
+      }
+    ],
+    tags: [
+      "CAD",
+      "Mechanical Design",
+      "Aluminum Extrusion",
+      "Belt Drive"
+    ],
     featured: false,
     art: "plotter",
     image: "/images/projects/cnc-plotter-workbench.jpg",
+    imageWidth: 1599,
+    imageHeight: 1200,
     imageAlt:
       "Multicolor CNC plotter on a lab workbench, showing its aluminum frame, marker carousel, and wired control electronics.",
     imageCaption:
@@ -277,26 +345,25 @@ export const projects = [
     period: null,
     status: "Coursework project",
     description:
-      "A five-bar parallel manipulator mounted on a Romi robot, using two servos and inverse kinematics to move cubes between shelves.",
+      "For RBE 2001, we built a two-servo parallel manipulator on a Romi robot to reach three shelf positions and move cubes between shelves.",
     details: [
-      "Designed a five-bar mechanism driven by two base-mounted servos with a 2:1 gear reduction.",
-      "Modeled the mechanism in SolidWorks, checking tolerances, gear meshing, link lengths, and stresses through assembly modeling and finite element analysis.",
-      "Iterated on 3D-printed parts to account for real-world tolerances and addressed a mismatch between the Romi expansion plate’s mounting holes and the reference model.",
-      "Integrated servo electronics and non-blocking inverse-kinematics control so the end effector could move by direction rather than individual servo commands.",
+      "I worked on the five-bar mechanism, its 2:1 gear reduction, and SolidWorks analysis.",
+      "I refined the printed parts and adapted the assembly when the mounting holes did not match the reference model.",
+      "I worked on the servo electronics and non-blocking inverse-kinematics control."
     ],
     sections: [
       {
-        heading: "Overview",
-        body: "Designed, manufactured, assembled, and programmed a parallel manipulator for a Romi chassis. The mechanism had to reach three positions on a shelf and transfer cubes between shelves at different heights and positions.",
+        heading: "The task",
+        body: "The manipulator had to reach three positions on a shelf and move cubes between shelves at different heights and positions. We used a five-bar linkage with two servos mounted at the base of a Romi chassis. A 2:1 gear reduction was part of the drive mechanism."
       },
       {
-        heading: "Mechanical design and iteration",
-        body: "The design began with a sketched five-bar linkage and two servos at the base. In SolidWorks, I checked gear meshing distances, link lengths for the required horizontal and vertical reach, and assembly fit. Finite element analysis identified the most highly stressed link and helped check the links’ factors of safety. Several printing iterations refined the fit before assembly, where the actual expansion plate’s hole layout required further adaptation.",
+        heading: "From the model to the assembly",
+        body: "In SolidWorks, I checked gear meshing, link lengths, reach, and assembly fit. FEA helped identify the most highly stressed link and check the factors of safety. Printed parts still needed several iterations to fit properly. During assembly, the actual Romi expansion plate’s mounting holes did not match the reference model, so the mounting arrangement needed to be adapted."
       },
       {
-        heading: "Electronics and control",
-        body: "Connected the Romi’s SDA and SCL lines to a PCA9685 servo controller over I²C, with a buck converter stepping the switched supply down to 6 V. Non-blocking code used a checker-handler structure to update servo positions while accepting console inputs. Inverse kinematics converted up, down, left, and right end-effector commands into the required servo positions.",
-      },
+        heading: "Electronics and motion control",
+        body: "The Romi communicated with a PCA9685 servo controller through SDA and SCL over I²C. A buck converter reduced the switched supply to 6 V. Non-blocking code used a checker-handler structure so the robot could keep updating servo positions while accepting console inputs. With inverse kinematics, we could command the end effector up, down, left, or right instead of setting each servo angle separately."
+      }
     ],
     tags: [
       "Parallel Manipulators",
@@ -309,17 +376,23 @@ export const projects = [
     featured: false,
     art: "rbe2001",
     image: "/images/projects/rbe-2001-romi-assembly.webp",
+    imageWidth: 546,
+    imageHeight: 416,
     imageAlt:
       "CAD assembly of a two-servo parallel manipulator on a Romi chassis beside a three-level shelf.",
     imageCaption: "Romi-mounted parallel manipulator and target shelf in CAD.",
     gallery: [
       {
         src: "/images/projects/rbe-2001-geared-link-fea.webp",
+        width: 975,
+        height: 532,
         alt: "Finite element analysis view of a geared manipulator link, with a color contour and legend.",
         caption: "FEA view of a geared manipulator link.",
       },
       {
         src: "/images/projects/rbe-2001-bracket-fea.webp",
+        width: 975,
+        height: 543,
         alt: "Finite element analysis view of a bent structural bracket, with a color contour and legend.",
         caption: "FEA view of a structural bracket.",
       },
@@ -333,23 +406,20 @@ export const projects = [
     period: null,
     status: "Coursework project",
     description:
-      "A team-built robotic arm that detects colored balls with a camera and sorts them into labeled collection cups.",
+      "In RBE 3001, our team used a camera and a robotic arm to find colored balls on a work surface and sort them into collection cups.",
     details: [
-      "Worked with a small team to integrate computer vision, robot kinematics, and trajectory planning, sharing progress updates each week.",
+      "I worked with the team to bring computer vision, kinematics, and trajectory planning together.",
+      "We shared progress each week and documented the final system in a demo video."
     ],
     sections: [
       {
-        heading: "Camera and workcell",
-        body: "A camera detected colored balls on a checkered work surface. The arm used a gripper to pick them up and place them in collection cups. The gallery shows the workbench setup and the red, orange, yellow, and green balls grouped in their labeled cups.",
+        heading: "From camera detection to a pickup",
+        body: "The camera detected colored balls on a checkered work surface. The arm then had to turn a detected target into a set of joint angles, move its gripper to the ball, and carry it to a collection cup. We combined computer vision, forward and inverse kinematics, and trajectory planning to carry out that sequence."
       },
       {
-        heading: "Kinematics and trajectory planning",
-        body: "Forward kinematics describes where the gripper is for a given set of joint angles. Inverse kinematics works in the other direction, finding joint angles that put the gripper at a target. The team combined these models with trajectory planning to guide the arm between pickup and drop-off positions.",
-      },
-      {
-        heading: "Team demonstration",
-        body: "The team documented the integrated vision and arm-control system in a final demo video showing the sorting task.",
-      },
+        heading: "Integrating the system",
+        body: "The important part of the project was getting those pieces to work together on the actual arm. I worked in a small team, with weekly progress updates as we integrated the vision and motion control. The final demo brought the detection, pickup, and sorting sequence together; the photos show the workcell and the colored balls in their labeled cups."
+      }
     ],
     tags: [
       "Computer Vision",
@@ -359,17 +429,23 @@ export const projects = [
     featured: false,
     art: "rbe3001",
     image: "/images/projects/rbe-3001-ball-sorting-workcell.webp",
+    imageWidth: 907,
+    imageHeight: 675,
     imageAlt:
       "Robotic arm positioned over colored balls on a checkered work surface.",
     imageCaption: "Vision-guided ball-sorting workcell.",
     gallery: [
       {
         src: "/images/projects/rbe-3001-arm-workbench.webp",
+        width: 1425,
+        height: 946,
         alt: "Robotic arm and gripper on a workbench beside a laptop and checkered work surface.",
         caption: "Robotic arm setup on the lab workbench.",
       },
       {
         src: "/images/projects/rbe-3001-sorted-balls.webp",
+        width: 895,
+        height: 1194,
         alt: "Red, orange, yellow, and green balls grouped in labeled cups beside the robotic arm.",
         caption: "Colored balls grouped in labeled collection cups.",
       },
@@ -380,42 +456,55 @@ export const projects = [
     title: "RBE 3002 — Autonomous Navigation",
     category: "coursework",
     eyebrow: "RBE 3002 · WPI",
-    period: null,
+    period: "October 2026 — December 2026",
     status: "Coursework project",
     description:
-      "A lidar-equipped TurtleBot that maps an unknown space and plans a safe route through it.",
+      "For RBE 3002, we used ROS 2 to program a lidar-equipped TurtleBot to map an unknown space and navigate to a drop-off location without collisions.",
     details: [
-      "Collaborated using Git and developed the robot’s programming and control with ROS (Robot Operating System).",
+      "I worked on the robot’s programming and control in ROS 2, collaborating through Git.",
+      "We used A* for path planning and pure pursuit to follow the route."
     ],
     sections: [
       {
-        heading: "Overview",
-        body: "Programmed a lidar-equipped TurtleBot to map an unknown space using SLAM (Simultaneous Localization and Mapping), then plan and follow a route through that environment.",
+        heading: "Mapping an unknown space",
+        body: "The robot began without a map of the environment. We used SLAM to combine lidar measurements with localization, building a map while estimating where the TurtleBot was within it. That map was the basis for planning the robot’s route."
       },
       {
-        heading: "Approach",
-        body: "Developed A* search to find a path while avoiding obstacles and keeping the robot near the center of hallways, away from walls. Used pure pursuit control to reliably follow the planned path.",
+        heading: "Planning and following the route",
+        body: "We developed A* search to find a path around obstacles. We also wanted the robot to stay near the center of the hallways instead of passing too close to the walls. Pure pursuit handled the motion control so the robot could follow the planned route reliably. We used ROS 2 for the robot’s programming and Git to collaborate on the code."
       },
       {
-        heading: "Outcome",
-        body: "Achieved autonomous exploration of an unknown map without collisions, identifying a start position and safely navigating to a drop-off location.",
-      },
+        heading: "The result",
+        body: "The robot explored an unknown map without collisions, identified a start position, and safely navigated to a drop-off location. This was a team project combining mapping, localization, planning, and motion control on the same robot."
+      }
     ],
-    tags: ["ROS", "SLAM", "A* Search", "Pure Pursuit", "Git"],
+    tags: [
+      "ROS 2",
+      "SLAM",
+      "A* Search",
+      "Pure Pursuit",
+      "Git"
+    ],
     featured: false,
     art: "rbe3002",
     image: "/images/projects/rbe-3002-turtlebot-hardware.webp",
+    imageWidth: 639,
+    imageHeight: 895,
     imageAlt:
       "Lidar-equipped TurtleBot on a workbench, showing its stacked electronics and two drive wheels.",
     imageCaption: "Lidar-equipped TurtleBot used for autonomous navigation.",
     gallery: [
       {
         src: "/images/projects/rbe-3002-navigation-map.webp",
+        width: 894,
+        height: 673,
         alt: "Navigation visualization showing mapped boundaries, a colored costmap, and a path through the environment.",
         caption: "Mapped environment and navigation visualization.",
       },
       {
         src: "/images/projects/rbe-3002-obstacle-arena.webp",
+        width: 864,
+        height: 511,
         alt: "TurtleBot in a tabletop test arena built from cardboard barriers.",
         caption: "Tabletop obstacle arena for navigation testing.",
       },
@@ -433,11 +522,11 @@ export const experience = [
     location: "Boston, Massachusetts",
     period: "June 2026 — August 2026",
     description:
-      "Teaching robotics through hands-on design, construction, and programming.",
+      "I taught robotics at iD Tech’s MIT campus during the summer of 2026.",
     details: [
-      "Taught VEX robotics, including autonomous and driver-controlled operation.",
-      "Guided students through mechanical and programming challenges during multi-day projects.",
-      "Adapted instruction to different learning styles and experience levels.",
+      "I taught VEX robot design, construction, programming, and autonomous and driver-controlled operation.",
+      "I helped students troubleshoot mechanical and programming problems during multi-day projects.",
+      "I adapted the lessons to students with different experience levels and ways of learning.",
     ],
   },
   {
@@ -447,11 +536,11 @@ export const experience = [
     location: "Madrid, Spain",
     period: "January 2023 — June 2025",
     description:
-      "Helping high-school students build confidence in STEM problem-solving.",
+      "I tutored high-school students in physics, mathematics, technical drawing, and chemistry.",
     details: [
-      "Tutored physics, mathematics, technical drawing, and chemistry.",
-      "Emphasized conceptual understanding, engineering reasoning, and clear problem-solving methods.",
-      "Developed tailored explanations for mechanics and mathematics concepts.",
+      "I worked through physics, mathematics, technical drawing, and chemistry problems with students.",
+      "I focused on understanding the method behind a solution, especially in mechanics and mathematics.",
+      "I adjusted explanations and examples to the student rather than using the same approach every time.",
     ],
   },
 ];
@@ -459,11 +548,11 @@ export const experience = [
 export const skills = [
   {
     label: "Mechanical & Fabrication",
-    items: ["SolidWorks", "AutoCAD", "Autodesk Fusion", "Soldering"],
+    items: ["SolidWorks", "AutoCAD", "Autodesk Fusion", "Onshape", "FEA", "Soldering", "3D Printing"],
   },
   {
     label: "Programming & Robotics",
-    items: ["Java", "C++", "Python", "Embedded Systems Programming"],
+    items: ["Python", "C++", "Java", "MATLAB", "Linux", "Git", "Embedded Systems", "ROS 2", "Isaac Sim", "Isaac Lab"],
   },
   {
     label: "Languages",
