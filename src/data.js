@@ -455,54 +455,51 @@ export const projects = [
     period: "October 2026 — December 2026",
     status: "Coursework project",
     description:
-      "For RBE 3002, we used ROS 2 to program a lidar-equipped TurtleBot to map an unknown space and navigate to a drop-off location without collisions.",
+      "For RBE 3002, our team programmed a LiDAR-equipped TurtleBot to explore an unknown maze, save its map, and navigate to an instructor-selected goal from an unknown starting pose.",
     details: [
-      "I worked on the robot’s programming and control in ROS 2, collaborating through Git.",
-      "We used A* for path planning and pure pursuit to follow the route."
+      "I worked with two teammates on programming and control in ROS 2.",
+      "We integrated SLAM Toolbox for mapping, A* for path planning, and Adaptive Monte Carlo Localization (AMCL) for pose estimation on the saved map."
     ],
     sections: [
       {
-        heading: "Mapping an unknown space",
-        body: "The robot began without a map of the environment. We used SLAM to combine lidar measurements with localization, building a map while estimating where the TurtleBot was within it. That map was the basis for planning the robot’s route."
+        heading: "Mapping with frontier exploration",
+        body: "While SLAM Toolbox updated the map, we grouped frontiers at the boundary between known free space and unexplored cells. We ranked the groups by size and distance, then picked a reachable goal on the obstacle-inflated map. If a frontier scored at least twice as high as the current target, the explorer canceled the controller’s active path and replanned. Once exploration was complete, the robot saved the map and returned to its starting position."
       },
       {
-        heading: "Planning and following the route",
-        body: "We developed A* search to find a path around obstacles. We also wanted the robot to stay near the center of the hallways instead of passing too close to the walls. Pure pursuit handled the motion control so the robot could follow the planned route reliably. We used ROS 2 for the robot’s programming and Git to collaborate on the code."
+        heading: "Risk-aware planning and control",
+        body: "The A* planner used a cost map that penalized paths close to walls, encouraging routes through the centers of corridors and intersections. The controller also monitored live LiDAR readings. If the robot got too close to a wall, it stopped and checked that the space behind it was clear before backing up."
       },
       {
-        heading: "The result",
-        body: "The robot explored an unknown map without collisions, identified a start position, and safely navigated to a drop-off location. This was a team project combining mapping, localization, planning, and motion control on the same robot."
+        heading: "Localizing from an unknown pose",
+        body: "AMCL started with particles spread across the saved map. The TurtleBot drove slowly and turned when LiDAR detected an obstacle ahead. Once uncertainty in position and heading fell below the confidence thresholds, the robot planned a route to the goal on the saved map."
+      },
+      {
+        heading: "Results on the physical TurtleBot",
+        body: "The team mapped both mazes, with at most one minor bump per mapping run. The fastest small-maze mapping run took 112 seconds. In the large-maze localization run shown below, the pose estimate converged in about 20 seconds. The team reported reaching the goal without bumps during the localization trials."
       }
     ],
-    tags: [
-      "ROS 2",
-      "SLAM",
-      "A* Search",
-      "Pure Pursuit",
-      "Git"
-    ],
+    tags: ["ROS 2", "SLAM Toolbox", "A* Search", "AMCL", "LiDAR"],
     featured: false,
     art: "rbe3002",
-    image: "/images/projects/rbe-3002-turtlebot-hardware.webp",
-    imageWidth: 639,
-    imageHeight: 895,
-    imageAlt:
-      "Lidar-equipped TurtleBot on a workbench, showing its stacked electronics and two drive wheels.",
-    imageCaption: "Lidar-equipped TurtleBot used for autonomous navigation.",
+    image: "/images/projects/rbe-3002-slam-large-map.webp",
+    imageWidth: 641,
+    imageHeight: 831,
+    imageAlt: "Live SLAM visualization of a large maze, with mapped walls, the TurtleBot pose, and its exploration trail.",
+    imageCaption: "SLAM Toolbox mapping the large maze during autonomous exploration.",
     gallery: [
       {
-        src: "/images/projects/rbe-3002-navigation-map.webp",
-        width: 894,
-        height: 673,
-        alt: "Navigation visualization showing mapped boundaries, a colored costmap, and a path through the environment.",
-        caption: "Mapped environment and navigation visualization.",
+        src: "/images/projects/rbe-3002-localization-5s.webp",
+        width: 641,
+        height: 831,
+        alt: "Large maze after five seconds of localization, with purple pose particles spread through multiple corridors.",
+        caption: "AMCL at 5 seconds. Purple particles show possible robot positions and headings.",
       },
       {
-        src: "/images/projects/rbe-3002-obstacle-arena.webp",
-        width: 864,
-        height: 511,
-        alt: "TurtleBot in a tabletop test arena built from cardboard barriers.",
-        caption: "Tabletop obstacle arena for navigation testing.",
+        src: "/images/projects/rbe-3002-localization-20s.webp",
+        width: 641,
+        height: 831,
+        alt: "Large maze after 20 seconds of localization, with the pose estimate concentrated near the lower corridor.",
+        caption: "AMCL at 20 seconds. The pose estimate has converged near the lower corridor.",
       },
     ],
   },
