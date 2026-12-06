@@ -475,7 +475,7 @@ export const projects = [
       },
       {
         heading: "Results on the physical TurtleBot",
-        body: "The team mapped both mazes, with at most one minor bump per mapping run. The fastest small-maze mapping run took 112 seconds. In the large-maze localization run shown below, the pose estimate converged in about 20 seconds. The team reported reaching the goal without bumps during the localization trials."
+        body: "The team mapped both mazes, with at most one minor bump per mapping run. The fastest small-maze mapping run took 112 seconds. In the large-maze localization run shown below, the pose estimate converged in about 20 seconds. We reached the goal without bumps during the localization trials."
       }
     ],
     tags: ["ROS 2", "SLAM Toolbox", "A* Search", "AMCL", "LiDAR"],
