@@ -194,10 +194,10 @@ def expect_project(page, slug, title, period):
         expect(content).to_contain_text(re.compile(r'(three|3) (shelf )?positions', re.I))
         expect(content).to_contain_text(re.compile(r'cubes', re.I))
     elif slug == 'rbe-3002':
-        for phrase in ['SLAM', 'TurtleBot', 'ROS 2', 'Git', 'A*', 'pure pursuit']:
+        for phrase in ['SLAM Toolbox', 'TurtleBot', 'ROS 2', 'A*', 'AMCL', '112 seconds']:
             expect(content).to_contain_text(re.compile(re.escape(phrase), re.I))
-        expect(content).to_contain_text(re.compile(r'(no collisions|without collisions|collision.free)', re.I))
-        expect(content).to_contain_text(re.compile(r'drop.off', re.I))
+        expect(content).to_contain_text('without bumps during the localization trials')
+        expect(content).to_contain_text('instructor-selected goal')
     elif slug == 'rbe-3001':
         for phrase in ['computer vision', 'forward', 'inverse kinematics', 'trajectory planning']:
             expect(content).to_contain_text(re.compile(re.escape(phrase), re.I))
