@@ -23,8 +23,10 @@ project_pages = [
     ('rbe-2001', 'RBE 2001 — Parallel Manipulator', None),
     ('rbe-3002', 'RBE 3002 — Autonomous Navigation', 'October 2026 — December 2026'),
     ('rbe-3001', 'RBE 3001 — Vision-Guided Ball Sorting', None),
+    ('moon-rover', 'Moon Rover', None),
 ]
 project_gallery_counts = {
+    'moon-rover': 4,
     'adaptable-morphology': 5,
     'pneumatic-actuators': 3,
     'variable-contact-sole': 1,
@@ -140,7 +142,7 @@ def expect_projects(page):
     assert sections.evaluate_all('items => items.map(item => item.dataset.category)') == [
         'research', 'personal', 'coursework'
     ]
-    for category, count in [('research', 3), ('personal', 2), ('coursework', 3)]:
+    for category, count in [('research', 3), ('personal', 2), ('coursework', 4)]:
         section = page.locator(f'main [data-category="{category}"]')
         expect(section).to_be_visible()
         expect(section.locator('.project-card')).to_have_count(count)
@@ -375,7 +377,7 @@ with sync_playwright() as playwright:
         expect_project(page, slug, title, period)
         menu_navigate(page, 'Projects', '/projects')
         expect_projects(page)
-    assert (gallery_project_total, gallery_total) == (7, 16)
+    assert (gallery_project_total, gallery_total) == (8, 20)
 
     menu_navigate(page, 'Research publications', '/publications')
     expect(page.locator('main')).to_contain_text(re.compile(r'(first publication|no publications|nothing published)', re.I))

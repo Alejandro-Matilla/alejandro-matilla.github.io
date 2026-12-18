@@ -503,6 +503,76 @@ export const projects = [
       },
     ],
   },
+  {
+    id: "moon-rover",
+    title: "Moon Rover",
+    category: "coursework",
+    eyebrow: "ME-3902 · Project-Based Experimentation · WPI",
+    period: null,
+    status: "ME-3902 Project-Based Experimentation",
+    description:
+      "In two weeks, my teammate and I built a small rover prototype for a lunar crater scouting scenario. The rover was designed to detect landing, deploy a camera, then find and approach an AprilTag standing in for a target of interest.",
+    details: [
+      "Led the two-person team and developed the rover’s MicroPython code and software architecture.",
+      "Worked on the electronics and wiring, integrating the camera, ultrasonic rangefinder, and motor drivers with a Raspberry Pi Pico 2.",
+      "Helped my teammate, Michael Farah, with CAD for the rover and its camera deployment mechanism."
+    ],
+    sections: [
+      {
+        heading: "From descent to target search",
+        body: "We used an ultrasonic rangefinder to monitor the rover’s height during a simulated descent. After the controller detected landing, a stepper motor turned a lead screw to raise the camera carriage. The rover then turned to scan for an AprilTag. Once the camera detected the tag, the controller aligned the rover with it and drove toward it."
+      },
+      {
+        heading: "Electronics and mission control",
+        body: "I organized the software around separate modules for sensing, camera communication, deployment, wheel control, and navigation. A mission state machine coordinated those modules on the Pico 2. The OpenMV camera sent tag readings over UART, and separate motor drivers handled the two DC drive motors and the deployment stepper."
+      },
+      {
+        heading: "Calibration and prototype scope",
+        body: "We calibrated the ultrasonic rangefinder and the camera’s tag-based distance estimate. The indoor prototype used a printed AprilTag as a stand-in for a scouting target. Adding onboard lighting would let us test detection under the low-light conditions that motivated the project."
+      }
+    ],
+    references: [
+      { label: "Moon Rover source code on GitHub", url: "https://github.com/Alejandro-Matilla/Moon_Rover" }
+    ],
+    tags: ["MicroPython", "Raspberry Pi Pico 2", "OpenMV", "AprilTag", "CAD"],
+    featured: false,
+    art: "moon-rover",
+    image: "/images/projects/moon-rover-prototype.webp",
+    imageWidth: 480,
+    imageHeight: 640,
+    imageAlt: "Three-quarter view of the white four-wheel Moon Rover prototype with its upright camera mast.",
+    imageCaption: "Assembled Moon Rover prototype with the camera mast and onboard electronics.",
+    gallery: [
+      {
+        src: "/images/projects/moon-rover-overhead.webp",
+        width: 640,
+        height: 480,
+        alt: "Overhead view of the Moon Rover, showing the chassis, four wheels, and camera mast.",
+        caption: "Overhead view of the prototype chassis and component layout."
+      },
+      {
+        src: "/images/projects/moon-rover-assembly.jpg",
+        width: 842,
+        height: 652,
+        alt: "CAD drawing of the assembled four-wheel Moon Rover and its upright camera mast.",
+        caption: "Rover assembly drawing with the camera mast mounted on the chassis."
+      },
+      {
+        src: "/images/projects/moon-rover-camera-mast.jpg",
+        width: 1670,
+        height: 1250,
+        alt: "CAD drawing of the camera carriage, guide channels, and lead screw.",
+        caption: "Camera deployment assembly. The guide channels constrain the carriage as the lead screw moves it."
+      },
+      {
+        src: "/images/projects/moon-rover-wiring.jpg",
+        width: 2048,
+        height: 1448,
+        alt: "Wiring schematic showing the Pico, OpenMV camera, rangefinder, and wheel and stepper motor drivers.",
+        caption: "Electronics schematic for sensing, camera communication, drive motors, and the deployment stepper."
+      }
+    ]
+  },
 ];
 
 export const publications = [];
